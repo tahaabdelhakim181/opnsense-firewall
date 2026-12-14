@@ -1,7 +1,6 @@
 # OPNsense LAN and DMZ Security Architecture
 
 ## Project overview
-Collaborative 2025–2026 academic project (TAHA–MATAICH–KHARBOUCH).
 
 Segment a virtualized network and restrict administrative, application and internet access.
 
