@@ -25,5 +25,5 @@ The practical report's DMZ interface addresses differ between table and console 
 ## Results and project status
 Configuration screenshots document firewall, NAT and proxy settings. End-to-end traffic test outcomes are not independently established by the supplied reports.
 
-## Source and attribution
-Practical report pp. 2–7; theoretical report pp. 2–5. This documentation summarizes original project work. Full reports, credentials and sensitive infrastructure identifiers are intentionally excluded.
+## Documentation scope
+This portfolio summarizes project work from technical reports. Original enterprise configurations, source files and environment access are unavailable for publication. No proprietary materials or personal identifiers are included. Reconstructed diagrams are illustrative.
