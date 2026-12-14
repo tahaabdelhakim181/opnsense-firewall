@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Independent illustrative policy matrix; NOT an importable OPNsense configuration. -->
+<policy default="deny">
+  <allow source="admin" destination="firewall" protocol="tcp" ports="22,443"/>
+  <allow source="lan" destination="designated-dns" protocol="tcp,udp" ports="53"/>
+  <allow source="lan" destination="public-web" protocol="tcp" ports="80,443"/>
+  <allow source="lan" destination="production-app" protocol="tcp" ports="8080"/>
+  <allow source="lan" destination="proxy" protocol="tcp" ports="3128"/>
+  <forward source="wan" destination="public-web" protocol="tcp" ports="443"/>
+</policy>
