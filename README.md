@@ -2,6 +2,8 @@
 
 **Technology stack:** OPNsense · NAT · Squid · VMware Workstation
 
+![OPNsense](https://img.shields.io/badge/OPNsense-334155?style=flat-square) ![NAT](https://img.shields.io/badge/NAT-334155?style=flat-square) ![Squid](https://img.shields.io/badge/Squid-334155?style=flat-square) ![VMware Workstation](https://img.shields.io/badge/VMware%20Workstation-334155?style=flat-square)
+
 ## Architecture
 
 ```mermaid
