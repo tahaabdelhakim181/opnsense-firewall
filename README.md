@@ -1,29 +1,34 @@
-# OPNsense LAN and DMZ Security Architecture
+# OPNsense Firewall and DMZ Segmentation
 
-## Project overview
+**Technology stack:** OPNsense · NAT · Squid · VMware Workstation
 
-Segment a virtualized network and restrict administrative, application and internet access.
-
-## Logical architecture
+## Architecture
 
 ```mermaid
 flowchart LR
-  WAN --> OPNsense
-  OPNsense --> LAN
-  OPNsense --> PublicDMZ
-  OPNsense --> ProductionDMZ
+ A["WAN"] --> B["OPNsense"]
+ B --> C["LAN"]
+ B --> D["Public DMZ"]
+ B --> E["Production DMZ"]
 ```
 
-*Reconstructed logical diagram based on the project report; not a physical network inventory.*
-
 ## Implementation
-Five VMware Workstation VMs: OPNsense, Windows ADMIN, Windows CLIENT, Apache public DMZ server and Tomcat production DMZ server. Four firewall interfaces. LAN administration restricted to ADMIN over HTTPS/SSH; designated DNS resolver; LAN access to Apache HTTP/HTTPS and Tomcat TCP 8080; WAN HTTPS NAT to Apache; Squid proxy TCP 3128 with domain blacklist and 20 MB download limit.
+- Configure four firewall interfaces.
+- Restrict management to authorized admin host.
+- Permit designated DNS and required application flows.
+- Forward WAN HTTPS to public web server.
+- Configure Squid proxy on TCP 3128 with domain filtering and 20 MB download limit.
 
-## Troubleshooting and limitations
-The practical report's DMZ interface addresses differ between table and console screenshot. The public DMZ table duplicates production aliases, while the screenshot shows public DMZ aliases. Theoretical private DMZ, two-firewall and active-passive designs are proposals, not implemented topology.
+## Results
+- Firewall, NAT and proxy configuration documented.
+- End-to-end test outcomes not established.
 
-## Results and project status
-Configuration screenshots document firewall, NAT and proxy settings. End-to-end traffic test outcomes are not independently established by the supplied reports.
+## Documentation
+- [docs/implementation.md](docs/implementation.md)
+- [docs/validation.md](docs/validation.md)
+- [docs/troubleshooting.md](docs/troubleshooting.md)
+- [docs/security.md](docs/security.md)
+- [examples/README.md](examples/README.md)
+- [architecture/README.md](architecture/README.md)
 
-## Documentation scope
-This portfolio summarizes project work from technical reports. Original enterprise configurations, source files and environment access are unavailable for publication. No proprietary materials or personal identifiers are included. Reconstructed diagrams are illustrative.
+Original enterprise files are not distributed. Examples are illustrative.
